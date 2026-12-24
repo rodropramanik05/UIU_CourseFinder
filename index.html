@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UIU BSCSE Spring 2027 Course Finder</title>
+<meta name="claude:search" content="A searchable course offering table for the BSCSE program at United International University (UIU), Spring 2027. Filter by course code, title, prerequisite, exam day, exam slot, trimester or category, or switch to a day-by-day exam timetable.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var t=null;try{t=localStorage.getItem("bscse_theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+<style>
+:root{--bg:#f4f8fc;--ink:#14213d;--mute:#5f6f86;--line:#dbe5f0;--accent:#0e7490;--accent2:#7c3aed;--soft:#eaf4fb;--surface:#ffffff;--bar:#f4f8fcd9;--zebra:#f7fbff;--hover:#e3f2fb;--sb:#b9d3e6;--p1:#e0f2fe;--p2:#f3e8ff;--wbg:#fff6e0;--wbd:#f3d27a;--wc:#6d4b00;--mark:#fde68a;--addc:#0f766e;--addh:#d9f7f0;--rmh:#ffe4ea;--shadow:0 6px 22px #0e749022;
+--d1:#ef476f;--d2:#f78c2a;--d3:#e9b20c;--d4:#1fb58f;--d5:#1c9be0;--d6:#5b5bd6;--d7:#b24bd6;
+--sT1:#1c9be0;--sT2:#f78c2a;--sT3:#8e5bd6;
+--fb:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--fh:"Sora","Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:15px/1.55 var(--fb);background:var(--bg) radial-gradient(900px 420px at 100% 0,#7c3aed14,transparent 60%),radial-gradient(800px 420px at 0 30%,#06b6d414,transparent 60%) fixed}
+header{position:relative;overflow:hidden;color:#fff;padding:40px 20px 36px;background:linear-gradient(115deg,#0f766e,#0e7490,#4f46e5,#c026d3,#0f766e);background-size:300% 300%;animation:flow 16s ease infinite;--mx:70%;--my:30%}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx) var(--my),#ffffff40,transparent 70%);pointer-events:none}
+header::after{content:"";position:absolute;width:300px;height:300px;right:-80px;top:-120px;border-radius:50%;background:#ffffff1c;filter:blur(8px);animation:float 9s ease-in-out infinite}
+.hin{position:relative;max-width:1100px;margin:0 auto;z-index:1}
+h1{font:800 clamp(28px,5.4vw,46px)/1.08 var(--fh);margin:0 0 10px;letter-spacing:-.02em;text-shadow:0 2px 14px #0003}
+header p{margin:0;opacity:.95;max-width:58ch;font-weight:500}
+main{max-width:1100px;margin:0 auto;padding:12px 20px 56px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bar);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 0 0;z-index:5;border-bottom:1px solid var(--line)}
+input[type=search],select{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;transition:border-color .2s,box-shadow .2s,transform .2s}
+input[type=search]{border-color:var(--sb)}
+input[type=search]:focus,select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px #0e749026}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.row label{color:var(--mute);font-size:12px;min-width:48px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.chip{--c:var(--accent);font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--c);background:var(--surface);color:var(--c);padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .2s,background .2s,color .2s}
+.chip:hover{transform:translateY(-3px);box-shadow:0 6px 14px color-mix(in srgb,var(--c) 35%,transparent)}
+.chip:active{transform:scale(.93)}
+.chip[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 45%,transparent)}
+.grid2{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.tabs{display:flex;gap:6px;margin-top:12px;padding-bottom:8px;overflow-x:auto}
+.tab{font:inherit;font-weight:700;border:0;background:none;color:var(--mute);padding:9px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,transform .15s}
+.tab:hover{background:var(--soft);color:var(--ink)}
+.tab:active{transform:scale(.95)}
+.tab[aria-selected=true]{color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:var(--shadow)}
+.tab .n{display:inline-block;min-width:22px;padding:0 7px;margin-left:8px;border-radius:999px;background:var(--accent2);color:#fff;font-size:12px;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.tab[aria-selected=true] .n{background:#fff;color:var(--accent2)}
+.count{margin:16px 0 8px;color:var(--mute);font-size:13px;font-weight:600}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+tbody tr{transition:background .2s,transform .2s}
+tbody tr:nth-child(even){background:var(--zebra)}
+tbody tr:hover{background:var(--hover);transform:scale(1.004)}
+tr:last-child td{border-bottom:0}
+td.code{font-weight:800;white-space:nowrap;border-left:5px solid var(--k);transition:border-width .2s;font-variant-numeric:tabular-nums}
+tbody tr:hover td.code{border-left-width:10px}
+tr.cCore{--k:#4f46e5}tr.cElective{--k:#14b8a6}tr.cGED{--k:#f78c2a}tr.cAdditional{--k:#ef476f}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--c);color:#fff}
+.tag.d3{color:#3d2f00}
+.na{color:var(--mute)}
+.pre{color:var(--mute);font-size:13px}
+.d1{--c:var(--d1)}.d2{--c:var(--d2)}.d3{--c:var(--d3)}.d4{--c:var(--d4)}.d5{--c:var(--d5)}.d6{--c:var(--d6)}.d7{--c:var(--d7)}
+.sT1{--c:var(--sT1)}.sT2{--c:var(--sT2)}.sT3{--c:var(--sT3)}
+.day{margin:26px 0 12px;font:800 21px var(--fh);padding-left:14px;border-left:7px solid var(--c);color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.slot{--c:var(--accent);border:1px solid var(--line);border-top:5px solid var(--c);background:var(--surface);border-radius:16px;padding:12px 16px 14px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.slot:hover{transform:translateY(-5px);box-shadow:0 14px 30px color-mix(in srgb,var(--c) 28%,transparent)}
+.slot h3{margin:0 0 6px;font:700 14px var(--fh);color:var(--c)}
+.slot div{padding:5px 0;border-top:1px dashed var(--line)}
+.slot div:first-of-type{border-top:0}
+.empty{padding:34px;text-align:center;color:var(--mute)}
+.note{margin-top:20px;color:var(--mute);font-size:13px}
+mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 2px}
+.hide{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:12px;color:var(--mute);font-weight:600}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.add{font:inherit;font-size:12px;font-weight:700;border:1.5px solid #14b8a6;background:var(--surface);color:var(--addc);padding:4px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:transform .18s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s}
+.add:hover{background:var(--addh);transform:scale(1.08)}
+.add:active{transform:scale(.9)}
+.add.on{background:#14b8a6;color:#fff;border-color:#14b8a6}
+.add.rm{border-color:#ef476f;color:#ef476f}
+.add.rm:hover{background:var(--rmh)}
+.sm{margin-left:8px;padding:1px 9px}
+.panel{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:18px 0 14px;padding:16px 18px;border-radius:18px;background:linear-gradient(120deg,var(--p1),var(--p2));border:1px solid var(--line)}
+.panel b{font:800 19px var(--fh)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+.btn:hover:not(:disabled){transform:translateY(-3px);box-shadow:var(--shadow)}
+.btn:active:not(:disabled){transform:scale(.95)}
+.btn.alt{background:linear-gradient(90deg,#14b8a6,#0ea5e9)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.warn{margin:0 0 14px;padding:12px 16px;border-radius:14px;background:var(--wbg);border:1px solid var(--wbd);color:var(--wc)}
+.print-h{display:none}
+.ex{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.3}
+.ex .tag{line-height:1.4}
+.tm{font-size:13px;color:var(--mute);white-space:nowrap;margin:0 0 0 2px}
+.pq{white-space:nowrap;line-height:1.45}
+.tgl{position:absolute;top:-18px;right:0;font:inherit;font-size:17px;line-height:1;width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#ffffff26;border:1px solid #ffffff66;color:#fff;cursor:pointer;transition:transform .4s cubic-bezier(.3,1.6,.5,1),background .2s}
+.tgl:hover{background:#ffffff40;transform:rotate(25deg) scale(1.12)}
+.by{position:absolute;right:0;bottom:-10px;font-size:13px;font-weight:700;letter-spacing:.03em;padding:6px 16px;border-radius:999px;background:#ffffff26;border:1px solid #ffffff66;color:#fff;backdrop-filter:blur(4px)}
+.fade{animation:rise .4s ease both}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;pointer-events:none;max-width:90vw;padding:11px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;box-shadow:0 10px 30px #0004;transition:transform .3s cubic-bezier(.3,1.5,.5,1),opacity .25s;z-index:20;text-align:center}
+#toast.show{transform:translate(-50%,0);opacity:1}
+@keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.uni{font:700 clamp(16px,2.6vw,21px)/1.3 var(--fh);margin:0 0 8px;text-shadow:0 2px 10px #0003}
+@media(max-width:640px){.uni{max-width:100%}}
+@media(min-width:641px){.uni{padding-right:140px}}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,24px)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1220;--ink:#e6edf7;--mute:#93a4bd;--line:#223049;--accent:#22d3ee;--accent2:#a78bfa;--soft:#14223a;--surface:#111b2e;--bar:#0b1220d9;--zebra:#0f1829;--hover:#18304d;--sb:#2c4468;--p1:#12304a;--p2:#2b1f4d;--wbg:#3a2f12;--wbd:#6b5518;--wc:#f3d98a;--mark:#7a6400;--addc:#5eead4;--addh:#0f3a38;--rmh:#47202c;--shadow:0 8px 26px #0007}
+:root[data-theme="dark"] .tab[aria-selected=true],:root[data-theme="dark"] .btn:not(.ghost):not(.alt),:root[data-theme="dark"] th{color:#06202b}
+:root[data-theme="dark"] .tab[aria-selected=true] .n{color:#4c1d95}
+:root[data-theme="dark"] .tab .n{color:#1e1b4b}
+:root[data-theme="dark"] body{background:var(--bg) radial-gradient(900px 420px at 100% 0,#a78bfa1f,transparent 60%),radial-gradient(800px 420px at 0 30%,#22d3ee1a,transparent 60%) fixed}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.tgl{position:static;margin:0 0 14px}.by{position:static;display:inline-block;margin-top:14px}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+@media print{:root{--ink:#000;--mute:#555}*{animation:none!important}body,.wrap,td,th{background:#fff!important;color:#000!important}.tgl,.by,#toast{display:none!important}header,.bar,.count,.legend,#listView,#dayView,.note,.noprint,.add{display:none!important}.print-h{display:block;font:700 20px Georgia,serif;margin-bottom:8px}.wrap{box-shadow:none}th{background:#eee!important;color:#000!important;-webkit-print-color-adjust:exact}tbody tr{transform:none!important}}
+/* desktop: filters in a side column, results beside them */
+@media screen and (min-width:1024px){
+.hin,main{max-width:1280px}
+main{display:grid;grid-template-columns:280px minmax(0,1fr);grid-template-rows:repeat(5,auto) 1fr;column-gap:24px;padding-top:20px}
+main>*{grid-column:2;min-width:0}
+main>.bar{grid-column:1;grid-row:1/-1;align-self:start;top:calc(12px + env(safe-area-inset-top,0px));max-height:calc(100vh - 24px);overflow-y:auto;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.grid2{grid-template-columns:1fr}
+.row label{width:100%}
+.bar{display:flex;flex-direction:column}
+.bar>*{flex-shrink:0}
+.tabs{order:-1;flex-direction:column;border-bottom:1px solid var(--line);margin:0 0 14px;padding:0 0 12px}
+.tab{text-align:left}
+.legend{margin-top:0}
+}
+/* phone: each course is a card */
+@media screen and (max-width:700px){
+header{padding:30px 16px 28px}
+main{padding:8px 12px 40px}
+.bar{position:static}
+.row{flex-wrap:nowrap;overflow-x:auto;padding:4px 0}
+.chip:hover{transform:none}
+.tab{flex:1;padding:9px 10px;font-size:13px}
+#listView.wrap,#mineView .wrap{border:0;background:none;box-shadow:none;overflow:visible}
+#listView table,#mineView table,#listView tbody,#mineView tbody{display:block;min-width:0}
+#listView thead,#mineView thead{display:none}
+#listView tr,#mineView tr{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:start;margin-bottom:12px;padding:14px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--k,var(--line));border-radius:16px;box-shadow:var(--shadow)}
+#listView tbody tr:hover,#mineView tbody tr:hover{transform:none}
+#listView td,#mineView td{display:block;padding:0;border:0;min-width:0}
+#listView td.code,#mineView td.code{grid-area:1/1;border:0}
+#listView td:nth-child(7),#mineView td:nth-child(6){grid-area:1/2}
+#listView td:nth-child(2),#mineView td:nth-child(2){grid-column:1/-1;font-weight:700;font-size:16px}
+#listView td:nth-child(5),#mineView td:nth-child(5){grid-area:3/1}
+#listView td:nth-child(3),#mineView td:nth-child(3){grid-area:3/2;text-align:right;font-weight:700}
+td:nth-child(3):not(.empty)::after{content:" cr"}
+#listView td:nth-child(4),#mineView td:nth-child(4),#listView td:nth-child(6){grid-column:1/-1}
+#listView td:nth-child(4)::before,#mineView td:nth-child(4)::before{content:"Prerequisite";display:block;font-weight:700}
+#listView td.empty{grid-column:1/-1;grid-row:auto;padding:24px}
+#listView td.empty::after{content:none}
+.pq,.tm{white-space:normal}
+.btns .btn{flex:1 1 40%}
+.slots{grid-template-columns:1fr}
+}
+/* header fonts */
+.uni{font:600 clamp(16px,2.2vw,20px)/1.4 "Source Serif 4",Georgia,serif;margin:0 0 6px}
+h1{font:700 clamp(30px,4.6vw,44px)/1.15 "Source Serif 4",Georgia,serif;letter-spacing:0}
+</style>
+</head>
+<body>
+<header><div class="hin">
+<button class="tgl" id="tgl" type="button" aria-label="Switch between light and dark theme"></button>
+<div class="uni">United International University</div>
+<h1>BSCSE Course Finder</h1>
+<p>Browse the Spring 2027 BSCSE offering, find courses by name, prerequisite or exam day, and build your own list to download or print.</p>
+<div class="by">Powered by Mr.Rodro</div>
+</div></header>
+<main>
+<div class="bar">
+<div class="grid2">
+<input type="search" id="q" placeholder="Search code, title or prerequisite, e.g. CSE 4325 or networks" aria-label="Search courses">
+<select id="tri" aria-label="Trimester"></select>
+<select id="cat" aria-label="Category"><option value="">All categories</option><option>Core</option><option>Elective</option><option>GED</option><option>Additional</option></select>
+</div>
+<div class="row" id="days"><label>Day</label></div>
+<div class="row" id="slotsF"><label>Time</label></div>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" id="tList" type="button">Course list</button>
+<button class="tab" role="tab" aria-selected="false" id="tDay" type="button">Exam timetable</button>
+<button class="tab" role="tab" aria-selected="false" id="tMine" type="button">My courses<span class="n" id="nSel">0</span></button>
+</div>
+</div>
+<div class="legend" id="legendBox"><span><i style="background:#5b5bd6"></i>Core</span><span><i style="background:#1fb58f"></i>Elective</span><span><i style="background:#f78c2a"></i>GED</span><span><i style="background:#ef476f"></i>Additional</span></div>
+<div class="count" id="count" aria-live="polite"></div>
+<div id="listView" class="wrap"><table><thead><tr><th>Code</th><th>Title</th><th>Cr</th><th>Prerequisite</th><th>Exam</th><th>Where</th><th></th></tr></thead><tbody id="body"></tbody></table></div>
+<div id="dayView" class="hide"></div>
+<div id="mineView" class="hide"></div>
+<p class="note">Labs and unscheduled electives show no exam day. Source: department offering sheet signed 15/12/26. Check the original sheet for any change.</p>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+// code|title|credit|prereq|day|slot|where|cat
+var RAW=`ENG 1011|English I|3|None|1|T1|Trimester 1|Core
+CSE 2213|Discrete Mathematics|3|None|3|T2|Trimester 1|Core
+CSE 1110|Introduction to Computer Systems|1|None|||Trimester 1|Core
+MATH 1151|Fundamental Calculus|3|None|2|T2|Trimester 1|Core
+ENG 1013|English II|3|ENG 1011|1|T2|Trimester 2|Core
+CSE 1111|Structured Programming Language|3|CSE 1110|4|T2|Trimester 2|Core
+CSE 1112|Structured Programming Language Lab|1|CSE 1110|||Trimester 2|Core
+MATH 2183|Calculus and Linear Algebra|3|MATH 1151|5|T3|Trimester 2|Core
+MATH 2201|Coordinate Geometry and Vector|3|MATH 1151|5|T1|Trimester 3|Core
+PHY 2105|Physics|3|None|7|T3|Trimester 3|Core
+PHY 2106|Physics Lab|1|None|||Trimester 3|Core
+CSE 2215|Data Structure and Algorithms I|3|CSE 1111|4|T2|Trimester 3|Core
+CSE 2216|Data Structure and Algorithms I Lab|1|CSE 1112|||Trimester 3|Core
+MATH 2205|Probability and Statistics|3|MATH 1151|2|T3|Trimester 4|Core
+CSE 1325|Digital Logic Design|3|None|3|T3|Trimester 4|Core
+CSE 1326|Digital Logic Design Lab|1|None|||Trimester 4|Core
+CSE 1115|Object Oriented Programming|3|CSE 2215|6|T2|Trimester 4|Core
+CSE 1116|Object Oriented Programming Lab|1|CSE 2216|||Trimester 4|Core
+CSE 4165|Web Programming|3|CSE 1115, CSE 1116|7|T1|Trimester 5|Core
+SOC 2101|Society, Technology and Engineering|3|None|1|T3|Trimester 5|Core
+CSE 2217|Data Structure and Algorithms II|3|CSE 2215|5|T2|Trimester 5|Core
+CSE 2218|Data Structure and Algorithms II Lab|1|CSE 2216|||Trimester 5|Core
+EEE 2113|Electrical Circuits|3|None|6|T3|Trimester 5|Core
+CSE 3521|Database Management Systems|3|CSE 2215|2|T1|Trimester 6|Core
+CSE 3522|Database Management Systems Lab|1|CSE 2216|||Trimester 6|Core
+EEE 2123|Electronics|3|EEE 2113|6|T3|Trimester 6|Core
+EEE 2124|Electronics Lab|1|None|||Trimester 6|Core
+BIO 3105|Biology for Engineers|3|None|3|T3|Trimester 6|Core
+CSE 3313|Computer Architecture|3|CSE 1325|1|T3|Trimester 7|Core
+CSE 2118|Advanced Object Oriented|1|CSE 1116|||Trimester 7|Core
+CSE 3811|Artificial Intelligence|3|MATH 2205, CSE 2217|3|T1|Trimester 7|Core
+CSE 3812|Artificial Intelligence Lab|1|MATH 2205, CSE 2218|||Trimester 7|Core
+CSE 3411|System Analysis and Design|3|CSE 3521|5|T1|Trimester 7|Core
+CSE 3412|System Analysis and Design Lab|1|CSE 3522|||Trimester 7|Core
+CSE 4325|Microprocessors and Microcontrollers|3|CSE 3313|2|T2|Trimester 8|Core
+CSE 4326|Microprocessors and Microcontrollers Lab|1|EEE 2124|||Trimester 8|Core
+CSE 3421|Software Engineering|3|CSE 3411|5|T3|Trimester 8|Core
+CSE 3422|Software Engineering Lab|1|CSE 3412|||Trimester 8|Core
+CSE 4889|Machine Learning|3|CSE 3811, CSE 3812|1|T3|Trimester 8|Core
+CSE 2233|Theory of Computation|3|None|7|T2|Trimester 9|Core
+GED OPT1|General Education Optional-I|3|None|||Trimester 9|Core
+PMG 4101|Project Management|3|CSE 3411|3|T2|Trimester 9|Core
+CSE 3711|Computer Networks|3|CSE 2217|4|T3|Trimester 9|Core
+CSE 3712|Computer Networks Lab|1|None|||Trimester 9|Core
+CSE 4531|Computer Security|3|CSE 3711, CSE 4509|6|T3|Trimester 10|Core
+CSE 4000A|Final Year Design Project I|2|Minimum 85 credits|||Trimester 10|Core
+CSE ****|Elective I|3|None|||Trimester 10|Core
+CSE 4509|Operating Systems|3|None|1|T1|Trimester 10|Core
+CSE 4510|Operating Systems Laboratory|1|None|||Trimester 10|Core
+GED OPT2|General Education Optional-II|3|None|||Trimester 11|Core
+CSE ****|Elective II|3|None|||Trimester 11|Core
+CSE ****|Elective III|3|None|||Trimester 11|Core
+CSE 4000B|Final Year Design Project II|2|CSE 4000A|||Trimester 11|Core
+EEE 4261|Green Computing|3|None|5|T1|Trimester 11|Core
+CSE 4000C|Final Year Design Project III|2|CSE 4000A and CSE 4000B|||Trimester 12|Core
+GED OPT3|General Education Optional-III|3|None|||Trimester 12|Core
+CSE ****|Elective IV|3|None|||Trimester 12|Core
+CSE ****|Elective V|3|None|||Trimester 12|Core
+GED 1005|Engineering (recommended)|3|None|1|T1|GED optional|GED
+ECO 4101|Economics|3|None|6|T1|GED optional|GED
+IPE 3401|Industrial and Operational|3|None|1|T1|GED optional|GED
+ACT 2111|Financial and Managerial Accounting|3|None|2|T3|GED optional|GED
+TEC 2499|Technology Entrepreneurship (recommended)|3|None|3|T2|GED optional|GED
+CSE 4125|Ethical Hacking and Network Defense|3|CSE 4531|1|T3|Elective: Network and Cyber Security|Elective
+CSE 4121|Security Monitoring|3|CSE 4531|2|T1|Elective: Network and Cyber Security|Elective
+CSE 4777|Network Security|3|CSE 4531|3|T3|Elective: Network and Cyber Security|Elective
+CSE 4587|Cloud Computing|3|CSE 4509, CSE 3711|5|T3|Elective: Software Engineering with AI|Elective
+CSE 4451|Human Computer Interaction|3|Minimum 70 completed credits|3|T1|Elective: Software Engineering with AI|Elective
+CSE 4435|Software Architecture|3|None|4|T2|Elective: Software Engineering with AI|Elective
+CSE 4181|Mobile Application Development|3|CSE 4165|6|T3|Elective: Software Engineering with AI|Elective
+CSE 4495|Software Testing and Quality|3|CSE 3421|7|T3|Elective: Software Engineering with AI|Elective
+CSE 4327|VLSI Design|3|CSE 4327 (as printed)|4|T1|Elective: Embedded, Robotics and Hardware|Elective
+CSE 4379|Real-time Embedded Systems|3|CSE 4325|2|T1|Elective: Embedded, Robotics and Hardware|Elective
+CSE 4337|Robotics|3|CSE 4325|5|T3|Elective: Embedded, Robotics and Hardware|Elective
+CSE 4813|Deep Learning (alternative trimester)|3|CSE 4889|1|T3|Elective: Embedded, AI and Data Science|Elective
+CSE 4815|Generative AI|3|CSE 4889|7|T2|Elective: Embedded, AI and Data Science|Elective
+CSE 4817|Big Data Analytics|3|CSE 4889|5|T3|Elective: AI and Data Science, Business Systems|Elective
+CSE 4883|Digital Image Processing|3|CSE 4889|4|T1|Elective: AI and Data Science|Elective
+CSE 4811|Natural Language Processing|3|CSE 4889|4|T1|Elective: AI and Data Science|Elective
+CSE 4133|Business Intelligence|3|CSE 3411|6|T3|Elective: Business System Engineering|Elective
+CSE 4949|IT Audit: Concepts and Practice (alternative trimester)|3|CSE 3421|3|T3|Elective: Business System Engineering|Elective
+CSE 4891|Data Mining|3|Not listed|7|T1|Additional offering|Additional
+CSE 4945|UI Concept and Design|3|Not listed|1|T2|Additional offering|Additional
+CSE 3715|Data Communication|3|Not listed|1|T1|Additional offering|Additional
+CSE 4783|Cryptography|3|Not listed|6|T2|Additional offering|Additional
+CSE 4611|Compiler Design|3|Not listed|2|T1|Additional offering|Additional
+DS 4923|Special Topic 2|3|Not listed|7|T2|Additional offering|Additional`;
+var D=RAW.split("\n").map(function(l,i){var p=l.split("|");return{i:i,code:p[0],title:p[1],cr:p[2],pre:p[3],day:p[4],slot:p[5],where:p[6],cat:p[7]}});
+var PN={"ENG 1011":"English I","CSE 1110":"ICS","CSE 1111":"SPL","CSE 1112":"SPL Lab","MATH 1151":"Fundamental Calculus","CSE 2215":"DSA I","CSE 2216":"DSA I Lab","CSE 1115":"OOP","CSE 1116":"OOP Lab","MATH 2205":"Probability & Stats","CSE 2217":"DSA II","CSE 2218":"DSA II Lab","EEE 2113":"Electrical Circuits","CSE 3521":"DBMS","CSE 3522":"DBMS Lab","CSE 1325":"DLD","CSE 3811":"AI","CSE 3812":"AI Lab","CSE 3411":"SAD","CSE 3412":"SAD Lab","CSE 3313":"Computer Architecture","EEE 2124":"Electronics Lab","CSE 3421":"Software Engineering","CSE 3711":"Computer Networks","CSE 4509":"Operating Systems","CSE 4531":"Computer Security","CSE 4000A":"FYDP I","CSE 4000B":"FYDP II","CSE 4889":"Machine Learning","CSE 4165":"Web Programming","CSE 4325":"Microprocessors","CSE 4327":"VLSI"};
+function preHtml(t){
+ return t.split(/,| and /).map(function(x){x=x.trim();
+  var m=x.match(/^([A-Z]{3,4} \d{4}[A-C]?)(.*)$/);
+  if(m&&PN[m[1]])return "<div class='pq'>"+esc(PN[m[1]])+(m[2]?" <i>"+esc(m[2].trim())+"</i>":"")+"</div>";
+  return "<div class='pq'>"+esc(x)+"</div>"}).join("")}
+var SL={T1:"9:00 - 11:00 AM",T2:"11:45 AM - 1:45 PM",T3:"2:30 - 4:30 PM"};
+var st={q:"",tri:"",cat:"",days:{},slots:{},view:"list"};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function hl(s){if(!st.q)return esc(s);var i=s.toLowerCase().indexOf(st.q.toLowerCase());if(i<0)return esc(s);return esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+st.q.length))+"</mark>"+esc(s.slice(i+st.q.length))}
+function on(o){return Object.keys(o).filter(function(k){return o[k]})}
+function match(c){
+ var q=st.q.toLowerCase().trim();
+ if(q&&(c.code+" "+c.title+" "+c.pre+" "+c.where).toLowerCase().indexOf(q)<0)return false;
+ if(st.tri&&c.where!==st.tri)return false;
+ if(st.cat&&c.cat!==st.cat)return false;
+ var d=on(st.days);if(d.length&&d.indexOf(c.day)<0)return false;
+ var s=on(st.slots);if(s.length&&s.indexOf(c.slot)<0)return false;
+ return true}
+function render(){
+ var r=D.filter(match);
+ $("count").textContent=r.length+" of "+D.length+" courses";
+ var b=$("body");
+ b.innerHTML=r.length?r.map(function(c){return "<tr class='c"+c.cat+"'><td class='code'>"+hl(c.code)+"</td><td>"+hl(c.title)+"</td><td>"+c.cr+"</td><td class='pre'>"+preHtml(c.pre)+"</td><td>"+(c.day?"<div class='ex'><span class='tag d"+c.day+"'>Day "+c.day+"</span><div class='tm'>"+SL[c.slot]+"</div></div>":"<span class='na'>No exam</span>")+"</td><td class='pre'>"+esc(c.where)+"</td><td>"+addBtn(c.i)+"</td></tr>"}).join(""):"<tr><td colspan='7' class='empty'>No courses match. Clear a filter or try a different word.</td></tr>";
+ var dv=$("dayView");
+ if(!r.length){dv.innerHTML="<div class='empty'>No courses match these filters.</div>";return}
+ var h="";
+ for(var d=1;d<=7;d++){
+  var inDay=r.filter(function(c){return c.day==String(d)});
+  if(!inDay.length)continue;
+  h+="<div class='day d"+d+"'>Day "+d+"</div><div class='slots'>";
+  ["T1","T2","T3"].forEach(function(s){
+   var x=inDay.filter(function(c){return c.slot===s});
+   if(!x.length)return;
+   h+="<div class='slot s"+s+"'><h3>"+SL[s]+"</h3>"+x.map(function(c){return "<div><b>"+hl(c.code)+"</b> "+hl(c.title)+addBtn(c.i,1)+"</div>"}).join("")+"</div>"});
+  h+="</div>"}
+ var ns=r.filter(function(c){return !c.day});
+ if(ns.length)h+="<div class='day'>No exam</div><div class='slots'><div class='slot'>"+ns.map(function(c){return "<div><b>"+hl(c.code)+"</b> "+hl(c.title)+addBtn(c.i,1)+"</div>"}).join("")+"</div></div>";
+ dv.innerHTML=h}
+function chips(id,list,key,fmt){
+ var el=$(id);
+ list.forEach(function(v){var b=document.createElement("button");b.type="button";b.className="chip "+(key==="days"?"d"+v:"s"+v);b.textContent=fmt(v);b.setAttribute("aria-pressed","false");
+  b.onclick=function(){var turnOn=!st[key][v];
+   if(key==="days"){st.days={};el.querySelectorAll(".chip").forEach(function(o){o.setAttribute("aria-pressed","false")})}
+   st[key][v]=turnOn;b.setAttribute("aria-pressed",String(turnOn));render()};el.appendChild(b)})}
+chips("days",["1","2","3","4","5","6","7"],"days",function(v){return "Day "+v});
+chips("slotsF",["T1","T2","T3"],"slots",function(v){return SL[v]});
+var wh=[];D.forEach(function(c){if(wh.indexOf(c.where)<0)wh.push(c.where)});
+$("tri").innerHTML="<option value=''>All trimesters and groups</option>"+wh.map(function(w){return "<option>"+esc(w)+"</option>"}).join("");
+$("q").oninput=function(e){st.q=e.target.value;render()};
+$("tri").onchange=function(e){st.tri=e.target.value;render()};
+$("cat").onchange=function(e){st.cat=e.target.value;render()};
+function setView(v){
+ $("listView").classList.toggle("hide",v!=="list");$("dayView").classList.toggle("hide",v!=="day");$("mineView").classList.toggle("hide",v!=="mine");
+ ["count","legendBox"].forEach(function(i){var e=$(i);if(e)e.classList.toggle("hide",v==="mine")});
+ [["tList","list"],["tDay","day"],["tMine","mine"]].forEach(function(t){$(t[0]).setAttribute("aria-selected",String(v===t[1]))});var el=$(v==="list"?"listView":v==="day"?"dayView":"mineView");el.classList.remove("fade");void el.offsetWidth;el.classList.add("fade")}
+$("tList").onclick=function(){setView("list")};
+$("tDay").onclick=function(){setView("day")};
+$("tMine").onclick=function(){setView("mine");mine()};
+
+var sel={};
+try{sel=JSON.parse(localStorage.getItem("bscse_sel")||"{}")}catch(e){sel={}}
+function save(){try{localStorage.setItem("bscse_sel",JSON.stringify(sel))}catch(e){}}
+function addBtn(i,sm){return "<button type='button' class='add"+(sel[i]?" on":"")+(sm?" sm":"")+"' data-i='"+i+"' aria-pressed='"+(!!sel[i])+"'>"+(sel[i]?"Added":"+ Add")+"</button>"}
+function chosen(){return D.filter(function(c){return sel[c.i]}).sort(function(a,b){return a.code<b.code?-1:a.code>b.code?1:a.i-b.i})}
+function csvq(v){return '"'+String(v).replace(/"/g,'""')+'"'}
+function dl(name,text,type){var b=new Blob(["\ufeff"+text],{type:type});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},500)}
+function exportCsv(){
+ var rows=[["Course code","Title","Credits","Prerequisite","Exam day","Exam time","Group"]];
+ chosen().forEach(function(c){rows.push([c.code,c.title,c.cr,c.pre,c.day?"Day "+c.day:"No exam",SL[c.slot]||"",c.where])});
+ dl("my-courses.csv",rows.map(function(r){return r.map(csvq).join(",")}).join("\r\n"),"text/csv;charset=utf-8")}
+function exportTxt(){
+ var t="United International University\r\nMy courses - BSCSE Spring 2027\r\n\r\n";
+ chosen().forEach(function(c){t+=c.code+" | "+c.title+" | "+c.cr+" cr | "+(c.day?"Exam Day "+c.day+", "+SL[c.slot]:"No exam")+"\r\n"});
+ t+="\r\nTotal credits: "+chosen().reduce(function(a,c){return a+Number(c.cr)},0);
+ dl("my-courses.txt",t,"text/plain;charset=utf-8")}
+function mine(){
+ var r=chosen(),n=r.length,cr=r.reduce(function(a,c){return a+Number(c.cr)},0);
+ $("nSel").textContent=n;
+ var seen={},bad=[];
+ r.forEach(function(c){if(!c.day)return;var k=c.day+"-"+c.slot;(seen[k]=seen[k]||[]).push(c.code)});
+ Object.keys(seen).forEach(function(k){if(seen[k].length>1){var p=k.split("-");bad.push("Day "+p[0]+", "+SL[p[1]]+": "+seen[k].join(", "))}});
+ var h="<div class='print-h'>United International University<br>My courses - BSCSE Spring 2027</div><div class='panel noprint'><div><b>"+n+" course"+(n===1?"":"s")+"</b> &middot; "+cr+" credits</div><div class='btns'><button class='btn' id='bCsv' type='button'"+(n?"":" disabled")+">Download CSV</button><button class='btn alt' id='bTxt' type='button'"+(n?"":" disabled")+">Download text</button><button class='btn ghost' id='bPrint' type='button'"+(n?"":" disabled")+">Print / Save PDF</button><button class='btn ghost' id='bClear' type='button'"+(n?"":" disabled")+">Clear all</button></div></div>";
+ if(bad.length)h+="<div class='warn noprint'><b>Exam clash:</b> these courses share the same day and slot. "+esc(bad.join("; "))+"</div>";
+ if(!n){h+="<div class='empty'>No courses yet. Open the Course list tab and press + Add on any course.</div>"}
+ else{h+="<div class='wrap'><table><thead><tr><th>Code</th><th>Title</th><th>Cr</th><th>Prerequisite</th><th>Exam</th><th class='noprint'></th></tr></thead><tbody>"+r.map(function(c){return "<tr class='c"+c.cat+"'><td class='code'>"+esc(c.code)+"</td><td>"+esc(c.title)+"</td><td>"+c.cr+"</td><td class='pre'>"+preHtml(c.pre)+"</td><td>"+(c.day?"<div class='ex'><span class='tag d"+c.day+"'>Day "+c.day+"</span><div class='tm'>"+SL[c.slot]+"</div></div>":"<span class='na'>No exam</span>")+"</td><td class='noprint'><button type='button' class='add rm' data-i='"+c.i+"'>Remove</button></td></tr>"}).join("")+"</tbody></table></div>"}
+ $("mineView").innerHTML=h;
+ var g=function(i,f){var e=$(i);if(e)e.onclick=f};
+ g("bCsv",exportCsv);g("bTxt",exportTxt);g("bPrint",function(){window.print()});
+ g("bClear",function(){if(Object.keys(sel).length&&confirm("Remove all selected courses?")){sel={};save();render();mine()}})}
+document.addEventListener("click",function(e){
+ var b=e.target.closest&&e.target.closest(".add");if(!b)return;
+ var i=b.getAttribute("data-i");if(sel[i])delete sel[i];else sel[i]=1;
+ save();render();mine();toast((sel[i]?"Added: ":"Removed: ")+D[i].code+" "+D[i].title)});
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},1800)}
+var hd=document.querySelector("header");hd.addEventListener("pointermove",function(e){var r=hd.getBoundingClientRect();hd.style.setProperty("--mx",(e.clientX-r.left)+"px");hd.style.setProperty("--my",(e.clientY-r.top)+"px")});
+function themeLabel(){var d=document.documentElement.getAttribute("data-theme")==="dark";$("tgl").textContent=d?"\u2600":"\u263E";$("tgl").title=d?"Switch to light mode":"Switch to dark mode"}
+$("tgl").onclick=function(){var r=document.documentElement,n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("bscse_theme",n)}catch(e){}themeLabel()};
+themeLabel();
+render();mine();
+</script>
+</body>
+</html>
